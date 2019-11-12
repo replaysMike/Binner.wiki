@@ -25,9 +25,7 @@ If you wish to use the DigiKey sandbox rather than their production API, you can
     "Digikey": {
         "ClientId": "KsGAFuZGErn4zgvFDI9ux4nW3vZ63H3r",
         "ClientSecret": "IAbQsT4GCnagahrH",
-        // The oAuth Postback Url - this must match the Callback Url for the App you configured on Digikey's API
         "oAuthPostbackUrl": "http://localhost:8090/Authorization/Authorize",
-        // Digikey Api Url using either https://sandbox-api.digikey.com, https://api.digikey.com
         "ApiUrl": "https://api.digikey.com"
     },
 },
@@ -47,7 +45,6 @@ Visit [https://www.mouser.com/api-hub/](https://www.mouser.com/api-hub/) and sig
           "OrderApiKey": "2d1a00d7-16fd-4979-b7e3-5ca384711ab2",
           "CartApiKey": ""
         },
-        // Mouser Api Url
         "ApiUrl": "https://api.mouser.com"
     },
 },
@@ -62,9 +59,7 @@ Visit [https://octopart.com/api/home](https://octopart.com/api/home) and sign up
 // appsettings.json
 "Integrations": {
     "Octopart": {
-        // Octopart API Keys can be obtained at https://octopart.com/api/home
         "ApiKey": "b3h5632j245jh5521426",
-        // Octopart Api Url
         "ApiUrl": "https://octopart.com"
     },
 },
