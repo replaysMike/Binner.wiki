@@ -13,3 +13,4 @@ On the main welcome screen there is a `Print Labels` button. Here you can print 
 Select the Label Type and Paper Source (for multisource label printers), and click `Add line`. You can add multiple lines of text and set the display parameters for each line including printing as a barcode.
 
 ### Custom Label Example
+![Binner](https://github.com/replaysMike/Binner/wiki/binner-customlabels.png)
