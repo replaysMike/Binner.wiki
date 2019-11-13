@@ -60,9 +60,9 @@ The template for labels can be modified and by default is configured to display 
 ```
 
 ## PrinterConfiguration
-* PrinterName - specifies the full name of the printer installed. Typically this will be set to `DYMO LabelWriter 450` or `DYMO LabelWriter 450 Twin Turbo` however other printers may be added.
+* `PrinterName` - specifies the full name of the printer installed. Typically this will be set to `DYMO LabelWriter 450` or `DYMO LabelWriter 450 Twin Turbo` however other printers may be added.
 
-* PartLabelSource - specifies which paper source to use. For single source printers use `Default`. Dual source printers can specify `Left`, `Right`.
+* `PartLabelSource` - specifies which paper source to use. For single source printers use `Default`. Dual source printers can specify `Left`, `Right`.
 
 ## PartLabelTemplate Line options
 
