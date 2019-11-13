@@ -138,8 +138,8 @@ Each section is dedicated to external API integrations that Binner supports. Cur
 
 ## PrinterConfiguration
 
-Binner supports automatic part label printing as well as custom label printing. Part label printing is of a specific format that can include barcodes, and part information. See [Printing Configuration](Printing Configuration) for specific details on configuring printing.
+Binner supports automatic part label printing as well as custom label printing. Part label printing is of a specific format that can include barcodes, and part information. See [Printing Configuration](PrintingConfiguration) for specific details on configuring printing.
 
 ## StorageProviderConfiguration
 
-Binner can store your part information using different physical storage providers. The default provider `Binner` will store your inventory in a binary custom database file format. Alternatively, you can use providers such as `SqlServer` or any other providers currently available for Binner. See [Storage Provider Configuration](Storage Provider Configuration) for specific details on configuring storage providers.
+Binner can store your part information using different physical storage providers. The default provider `Binner` will store your inventory in a binary custom database file format. Alternatively, you can use providers such as `SqlServer` or any other providers currently available for Binner. See [Storage Provider Configuration](StorageProviderConfiguration) for specific details on configuring storage providers.
