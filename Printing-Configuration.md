@@ -19,7 +19,7 @@ The template for labels can be modified and by default is configured to display 
       "PartLabelName": "30346",
       "PartLabelTemplate": {
         "Line1": {
-          "label": 2,
+          "label": 1,
           "content": "{partNumber}",
           "fontName": "Segoe UI",
           "fontSize": 16,
@@ -27,32 +27,48 @@ The template for labels can be modified and by default is configured to display 
           "upperCase": true
         },
         "Line2": {
-          "label": 2,
+          "label": 1,
           "content": "{description}",
-          "fontName": "Segoe UI",
-          "fontSize": 8
+          "fontName": "Roboto Mono",
+          "fontSize": 6
         },
+        // description line 2 will be automatically wrapped from line 1
         "Line3": {
-          "label": 2,
+          "label": 1,
           "content": "{description}",
-          "fontName": "Segoe UI",
-          "fontSize": 8
+          "fontName": "Roboto Mono",
+          "fontSize": 6
         },
         "Line4": {
-          "label": 2,
+          "label": 1,
           "content": "{partNumber}",
           "barcode": true
         },
         "Identifier": {
-          "label": 2,
+          "label": 1,
           "content": "{binNumber}",
           "fontName": "Segoe UI",
-          "fontSize": 6,
+          "fontSize": 10,
+          "color": "#ee0000",
+          "rotate": 90,
+          "position": "left",
+          "upperCase": true,
+          "margin": {
+            "top": 25
+          }
+        },
+        "Identifier2": {
+          "label": 1,
+          "content": "{binNumber2}",
+          "fontName": "Segoe UI",
+          "fontSize": 10,
+          "color": "#ee0000",
           "rotate": 90,
           "position": "right",
           "upperCase": true,
           "margin": {
-            "top": 15
+            "top": 25,
+            "left": 20
           }
         }
       }
