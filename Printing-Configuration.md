@@ -72,6 +72,7 @@ The Part Label Template can be modified to display up to 4 lines and an optional
 * `content` [string] - the template or text to display. Template fields are enclosed by braces `{fieldName}`. All fields reference a `Part` property, such as `partNumber`, `description`, `manufacturer`, `manufacturerPartNumber`, `location`, `binNumber`, `binNumber2`, `quantity`, `lowStockThreshold`, `cost`, `digiKeyPartNumber`, `mouserPartNumber`, `packageType`, `mountingType`, `partType`, `partId`, `keywords`, `datasheetUrl`.
 * `fontName` [string] - any valid font name, default is `Segoe UI`
 * `fontSize` [number] - font size in points, default is 16
+* `color` [string] - font color in hex, default is `#000000`
 * `autoSize` [bool] - if the text exceeds the width, the font size will be scaled down to fit
 * `upperCase` [bool] - converts all text to uppercase
 * `lowerCase` [bool] - converts all text to lowercase
