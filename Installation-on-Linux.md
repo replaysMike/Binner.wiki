@@ -3,7 +3,7 @@
 Binner supports pre-built releases for several different unix environments.
 
 ## Installation on Ubuntu
-Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) for Ubuntu (Binner_ubuntu.14.04-x64-VERSION.tar.gz).
+Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) [![GitHub release](https://img.shields.io/github/release/replaysMike/Binner.svg)](https://GitHub.com/replaysMike/Binner/releases/) for Ubuntu (Binner_ubuntu.14.04-x64-VERSION.tar.gz).
 
 ```
 // extract the archive
@@ -21,7 +21,7 @@ sudo chmod +x ./Binner.Web
 Now you should be able to view Binner by visiting `http://localhost:8090` in your web browser.
 
 ## Installation on Raspberry Pi (Raspberry Pi OS / Raspbian)
-Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) for Linux-ARM (Binner_linux-arm-VERSION.tar.gz).
+Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) [![GitHub release](https://img.shields.io/github/release/replaysMike/Binner.svg)](https://GitHub.com/replaysMike/Binner/releases/) for Linux-ARM (Binner_linux-arm-VERSION.tar.gz).
 
 ```
 // extract the archive
@@ -39,7 +39,7 @@ sudo chmod +x ./Binner.Web
 Now you should be able to view Binner by visiting `http://localhost:8090` in your web browser.
 
 ## Installation on other Linux distros
-Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) for Linux-x64 (Binner_linux-x64-VERSION.tar.gz).
+Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) [![GitHub release](https://img.shields.io/github/release/replaysMike/Binner.svg)](https://GitHub.com/replaysMike/Binner/releases/) for Linux-x64 (Binner_linux-x64-VERSION.tar.gz).
 
 ```
 // extract the archive
@@ -57,7 +57,7 @@ sudo chmod +x ./Binner.Web
 Now you should be able to view Binner by visiting `http://localhost:8090` in your web browser.
 
 ## Installation on OSX 10+
-Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) for OSX (Binner_osx.10.12-x64-VERSION.tar.gz)
+Download the [latest Binner release](https://github.com/replaysMike/Binner/releases) [![GitHub release](https://img.shields.io/github/release/replaysMike/Binner.svg)](https://GitHub.com/replaysMike/Binner/releases/) for OSX (Binner_osx.10.12-x64-VERSION.tar.gz)
 
 ```
 // extract the archive
