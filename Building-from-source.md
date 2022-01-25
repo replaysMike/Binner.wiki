@@ -26,6 +26,8 @@ npm start
 
 ### Publishing 
 
+The public build script used for publishing Releases can be seen on [AppVeyor](https://ci.appveyor.com/project/MichaelBrown/binner). You can see the latest build along with the script used to publish builds for all supported environments and includes building the windows installer.
+
 To build and publish a deployable version for a specific environment:
 
 **Windows**
