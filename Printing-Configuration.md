@@ -8,55 +8,131 @@ The template for labels can be modified and by default is configured to display 
 ![Binner](https://github.com/replaysMike/Binner/wiki/binner-label.png)
 
 ## Configuration example
-```
+```json
 // appsettings.json
-"PrinterConfiguration": {
-      // DYMO LabelWriter 450, DYMO LabelWriter 450 Twin Turbo
-      "PrinterName": "DYMO LabelWriter 450 Twin Turbo",
-      // Default or Left,Right for DYMO LabelWriter 450 Twin Turbo
-      "PartLabelSource": "Right",
-      // Label name, such as 30346 or 30277)
-      "PartLabelName": "30346",
-      "PartLabelTemplate": {
-        "Line1": {
-          "label": 2,
-          "content": "{partNumber}",
-          "fontName": "Segoe UI",
-          "fontSize": 16,
-          "autoSize": true,
-          "upperCase": true
-        },
-        "Line2": {
-          "label": 2,
-          "content": "{description}",
-          "fontName": "Segoe UI",
-          "fontSize": 8
-        },
-        "Line3": {
-          "label": 2,
-          "content": "{description}",
-          "fontName": "Segoe UI",
-          "fontSize": 8
-        },
-        "Line4": {
-          "label": 2,
-          "content": "{partNumber}",
-          "barcode": true
-        },
-        "Identifier": {
-          "label": 2,
-          "content": "{binNumber}",
-          "fontName": "Segoe UI",
-          "fontSize": 6,
-          "rotate": 90,
-          "position": "right",
-          "upperCase": true,
-          "margin": {
-            "top": 15
-          }
+{
+  "PrinterConfiguration": {
+    // DYMO LabelWriter 450, DYMO LabelWriter 450 Twin Turbo
+    "PrinterName": "DYMO LabelWriter 450 Twin Turbo",
+    // Auto or Left, Right for DYMO LabelWriter 450 Twin Turbo
+    "PartLabelSource": "Right",
+    // Label name, such as 30346 or 30277)
+    "PartLabelName": "30346",
+    "PartLabelTemplate": {
+      "Line1": {
+        "label": 1,
+        "content": "{partNumber}",
+        "fontName": "Segoe UI",
+        "fontSize": 16,
+        "autoSize": true,
+        "upperCase": true
+      },
+      "Line2": {
+        "label": 1,
+        "content": "{description}",
+        "fontName": "Roboto Mono",
+        "fontSize": 6
+      },
+      // description line 2 will be automatically wrapped from line 1
+      "Line3": {
+        "label": 1,
+        "content": "{description}",
+        "fontName": "Roboto Mono",
+        "fontSize": 6
+      },
+      "Line4": {
+        "label": 1,
+        "content": "{partNumber}",
+        "barcode": true
+      },
+      "Identifier": {
+        "label": 1,
+        "content": "{binNumber}",
+        "fontName": "Segoe UI",
+        "fontSize": 10,
+        "color": "#ee0000",
+        "rotate": 90,
+        "position": "left",
+        "upperCase": true,
+        "margin": {
+          "top": 25
+        }
+      },
+      "Identifier2": {
+        "label": 1,
+        "content": "{binNumber2}",
+        "fontName": "Segoe UI",
+        "fontSize": 10,
+        "color": "#ee0000",
+        "rotate": 90,
+        "position": "right",
+        "upperCase": true,
+        "margin": {
+          "top": 25,
+          "left": 20
         }
       }
+    },
+    "LabelDefinitions": [
+    {
+      "MediaSize": {
+        "ModelName": "30277",
+        "Name": "File Folder (2 up)",
+        "DriverName": "w82h248",
+        "ExtraData": "",
+        "Width": 82,
+        "Height": 248
+      },
+      "TopMargin": -20,
+      "LeftMargin": 0,
+      "LabelCount": 2,
+      "TotalLines": 2
+    },
+    {
+      "MediaSize": {
+        "ModelName": "30346",
+        "Name": "1/2 in x 1-7/8 in",
+        "DriverName": "w36h136",
+        "ExtraData": "",
+        "Width": 36,
+        "Height": 136
+      },
+      "TopMargin": -20,
+      "LeftMargin": 0,
+      "LabelCount": 1,
+      "TotalLines": 2
+    },
+    {
+      "MediaSize": {
+        "ModelName": "30252",
+        "Name": "Address",
+        "DriverName": "w79h252",
+        "ExtraData": "",
+        "Width": 79,
+        "Height": 252
+      },
+      "TopMargin": -20,
+      "LeftMargin": 0,
+      "LabelCount": 1,
+      "TotalLines": 4
+    },
+    {
+      "MediaSize": {
+        "ModelName": "30327",
+        "Name": "File Folder",
+        "DriverName": "w57h248",
+        "ExtraData": "",
+        "Width": 57,
+        "Height": 286
+      },
+      "TopMargin": -20,
+      "LeftMargin": 0,
+      "LabelCount": 1,
+      "TotalLines": 4
     }
+    ]
+  }
+}
 ```
 
 ## PrinterConfiguration
@@ -72,6 +148,7 @@ The Part Label Template can be modified to display up to 4 lines and an optional
 * `content` [string] - the template or text to display. Template fields are enclosed by braces `{fieldName}`. All fields reference a `Part` property, such as `partNumber`, `description`, `manufacturer`, `manufacturerPartNumber`, `location`, `binNumber`, `binNumber2`, `quantity`, `lowStockThreshold`, `cost`, `digiKeyPartNumber`, `mouserPartNumber`, `packageType`, `mountingType`, `partType`, `partId`, `keywords`, `datasheetUrl`.
 * `fontName` [string] - any valid font name, default is `Segoe UI`
 * `fontSize` [number] - font size in points, default is 16
+* `color` [string] - font color in hex, default is `#000000`
 * `autoSize` [bool] - if the text exceeds the width, the font size will be scaled down to fit
 * `upperCase` [bool] - converts all text to uppercase
 * `lowerCase` [bool] - converts all text to lowercase
