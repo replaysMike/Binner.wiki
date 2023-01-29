@@ -8,6 +8,13 @@ You may want to build and run your own Binner server from source code, and here 
 ## Tech Stack
 The backend is built in C# .Net 6 (core) and the UI is javascript on the [React](https://reactjs.org/) framework.
 
+## Installing SSL Certificates
+An embedded certificate is included with Binner as an alternative to using developer certificates. This aides with multi-platform installation. When building on Windows if you have not previously installed Binner you can run the following script in an elevated (Administrative) Powershell console to install the SSL certificate as trusted:
+
+```ps
+.\Binner\scripts\install-windows-certificate.ps1
+```
+
 ## Building
 
 You can build and run in Visual Studio directly which will build both the backend server, the UI and install it's database when run for the first time. If you don't have the latest Visual Studio (2022 at the time of writing) you can use the ([free community version](https://visualstudio.microsoft.com/vs/community/) should work fine).

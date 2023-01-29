@@ -13,7 +13,7 @@ Mouser only supports `Web Order #` so make sure when importing that you are usin
 
 You will be presented with a screen allowing you to select the parts you want to import.
 
-![Order Import](https://github.com/replaysMike/Binner/wiki/order-import-example.png)
+![Order Import](https://github.com/replaysMike/Binner/wiki/order_import_example.png)
 
 We will load all details about each part which will be used if the part does not already exist in your inventory. If it already exists, the quantity will be appended to your inventory. 
 
