@@ -16,6 +16,15 @@ There aren't many free options for inventory management specific to electronics,
 
 Currently it was just built to handle electronics and inventory issues specific to that field. However I've been asked to add support for chemistry and possibly even retail though I'd like for this project to stay fairly specific to prevent feature creep.
 
+## Parts Integrations
+
+Binner is best with integrations. By default it comes with support for the Swarm Api, which is a free parts information api provided by [Binner.io](https://binner.io). Additionally it can be integrated with DigiKey, Mouser, Octopart and Arrow (soon) but you'll have to register your own api keys and enable them.
+
+The Inventory page is where you will find most of this useful. As you add parts to your personal inventory, metadata will automatically be searched and attached to your part. You'll have datasheets, pinouts, schematics and more right where you need it. Print labels for each part in your inventory to keep things neat and easy to find.
+
+![Binner](https://github.com/replaysMike/Binner/wiki/Inventory.png)
+
+
 ## Barcoding
 
 Binner supports some barcoding features. Labels can be printed with generated barcodes (128), and you can scan them to see quantities in Binner. You can also update inventory using barcoding features and I will create a Wiki entry specific to this. Almost any wireless/bluetooth USB barcode scanner will work.
