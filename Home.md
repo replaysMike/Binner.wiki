@@ -6,7 +6,7 @@ Binner supports several API integrations to pull parametric data and datasheets 
 
 ## Screenshot
 
-![Binner](https://github.com/replaysMike/Binner/wiki/binner-v2.png)
+![Binner](https://github.com/replaysMike/Binner/wiki/binner-v2.1.png)
 
 ## Why Binner was created
 
