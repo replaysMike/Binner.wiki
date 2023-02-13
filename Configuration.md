@@ -9,7 +9,7 @@ All configuration is set in `appsettings.json` located along the Binner.Web exec
 {
   "WebHostServiceConfiguration": {
     // Development,Production
-    "Environment": "Development",
+    "Environment": "Production",
     "Name": "Binner Server",
     "IP": "*",
     "PublicUrl": "",
@@ -19,22 +19,33 @@ All configuration is set in `appsettings.json` located along the Binner.Web exec
     "CacheSlidingExpirationMinutes": 30,
     "CacheAbsoluteExpirationMinutes": 0,
     "Integrations": {
+      "Swarm": {
+        "Enabled": true,
+        // Binner Swarm Api keys can be obtained at https://binner.io/swarm
+        // This is optional, by using a registered key you can obtain a higher request limit.
+        "ApiKey": "",
+        // Binner Swarm Api Url
+        "ApiUrl": "https://swarm.binner.io"
+      },
       "Octopart": {
+        "Enabled": false,
         // Octopart API Keys can be obtained at https://octopart.com/api/home
         "ApiKey": "",
         // Octopart Api Url
         "ApiUrl": "https://octopart.com"
       },
       "Digikey": {
+        "Enabled": false,
         // Digikey API Keys can be obtained at https://developer.digikey.com/
         "ClientId": "",
         "ClientSecret": "",
         // The oAuth Postback Url - this must match the Callback Url for the App you configured on Digikey's API
-        "oAuthPostbackUrl": "http://localhost:8090/Authorization/Authorize",
+        "oAuthPostbackUrl": "https://localhost:8090/Authorization/Authorize",
         // Digikey Api Url using either https://sandbox-api.digikey.com, https://api.digikey.com
         "ApiUrl": "https://api.digikey.com"
       },
       "Mouser": {
+        "Enabled": false,
         // Mouser API Keys can be obtained at https://www.mouser.com/api-hub/
         "ApiKeys": {
           "SearchApiKey": "",
@@ -46,9 +57,10 @@ All configuration is set in `appsettings.json` located along the Binner.Web exec
       },
       // AliExpress API is not currently supported
       "AliExpress": {
+        "Enabled": false,
         "ApiKey": "",
         // The oAuth Postback Url - this must match the Callback Url for the App you configured on AliExpress API
-        "oAuthPostbackUrl": "http://localhost:8090/Authorization/Authorize",
+        "oAuthPostbackUrl": "https://localhost:8090/Authorization/Authorize",
         // AliExpress Api Url
         "ApiUrl": "https://api.aliexpress.com"
       }
@@ -87,42 +99,118 @@ All configuration is set in `appsettings.json` located along the Binner.Web exec
           "barcode": true
         },
         "Identifier": {
-          "label": 2,
+          "label": 1,
           "content": "{binNumber}",
-          "fontName": "Segoe UI",
-          "fontSize": 6,
+          "fontName": "Source Code Pro",
+          "fontSize": 10,
+          "color": "#ee0000",
+          "rotate": 90,
+          "position": "left",
+          "upperCase": true,
+          "margin": {
+            "top": 25
+          }
+        },
+        "Identifier2": {
+          "label": 1,
+          "content": "{binNumber2}",
+          "fontName": "Source Code Pro",
+          "fontSize": 10,
+          "color": "#ee0000",
           "rotate": 90,
           "position": "right",
           "upperCase": true,
           "margin": {
-            "top": 15
+            "top": 25,
+            "left": 20
           }
         }
-      }
+      },
+      "LabelDefinitions": [
+        {
+          "MediaSize": {
+            "ModelName": "30277",
+            "Name": "File Folder (2 up)",
+            "DriverName": "w82h248",
+            "ExtraData": "",
+            "Width": 82,
+            "Height": 248
+          },
+          "TopMargin": -20,
+          "LeftMargin": 0,
+          "LabelCount": 2,
+          "TotalLines": 2
+        },
+        {
+          "MediaSize": {
+            "ModelName": "30346",
+            "Name": "1/2 in x 1-7/8 in",
+            "DriverName": "w36h136",
+            "ExtraData": "",
+            "Width": 36,
+            "Height": 136
+          },
+          "TopMargin": -20,
+          "LeftMargin": 0,
+          "LabelCount": 2,
+          "TotalLines": 2
+        },
+        {
+          "MediaSize": {
+            "ModelName": "30252",
+            "Name": "Address",
+            "DriverName": "w79h252",
+            "ExtraData": "",
+            "Width": 79,
+            "Height": 252
+          },
+          "TopMargin": -20,
+          "LeftMargin": 0,
+          "LabelCount": 1,
+          "TotalLines": 4
+        },
+        {
+          "MediaSize": {
+            "ModelName": "30327",
+            "Name": "File Folder",
+            "DriverName": "w57h248",
+            "ExtraData": "",
+            "Width": 57,
+            "Height": 286
+          },
+          "TopMargin": -20,
+          "LeftMargin": 0,
+          "LabelCount": 1,
+          "TotalLines": 4
+        }
+      ]
     }
   },
   "StorageProviderConfiguration": {
-    // Binner, SqlServer
+    // Provider options: Binner, SqlServer, Postgresql, MySql, Sqlite
     "Provider": "Binner",
-    //"Provider": "SqlServer",
     "ProviderConfiguration": {
-      "Filename": "C:\\Binner\\binner.db"
-      //"ConnectionString": "Server=localhost;Database=Binner;Trusted_Connection=True;"
-    }
+      "Filename": "C:\\Binner\\binner.db" // Binner provider
+      // "ConnectionString": "Server=localhost;Database=Binner;Trusted_Connection=True;TrustServerCertificate=True;Integrated Security=True;" // SqlServer provider
+      // "ConnectionString": "Server=localhost;Port=5432;Database=Binner;Userid=postgres;Password=password;SslMode=Disable;Persist Security Info=true;" // Postgresql provider
+      // "ConnectionString": "Data Source=C:\\Binner\\binner_sqlite.db; Version=3; Pooling=True; Max Pool Size=100;" // Sqlite provider
+      // "ConnectionString": "Server=localhost;Database=Binner;Uid=root;Pwd=password;" // MySql provider
+    },
+    // the path to store user uploaded files to
+    "UserUploadedFilesPath": "C:\\Binner\\UserFiles"
   },
   "Logging": {
-    "IncludeScopes": true,
     "LogLevel": {
       "Default": "Trace",
       "Microsoft": "Error"
     }
-  }
+  }  
 }
 ```
 
 ## IP/Port settings
 
-By default, Binner is configured to listen on all local IP addresses `*` on Port `8090`. You can change the desired IP by specifying the IP Address to listen on. Port can be any numeric value from 0-65535, but it is recommended to stay between 1024-65535.
+By default, Binner is configured to listen on all local IP addresses `*` on Port `8090`. You can change the desired IP by specifying the IP Address to listen on. Port can be any numeric value from 0-65535, but it is recommended to stay between 1024-65535. Https is now required so accessing the server is done via [https://localhost:8090](https://localhost:8090)
 
 ## Environment
 
@@ -134,7 +222,7 @@ This is the total number of items kept in the web response cache. Setting this t
 
 ## Integrations
 
-Each section is dedicated to external API integrations that Binner supports. Currently this is `Digikey`, `Mouser`, `Octopart` and `AliExpress`.
+Each section is dedicated to external API integrations that Binner supports. Currently this is `Swarm`, `Digikey`, `Mouser`, `Octopart` and `AliExpress`.
 
 ## PrinterConfiguration
 
