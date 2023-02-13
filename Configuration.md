@@ -4,7 +4,7 @@ All configuration is set in `appsettings.json` located along the Binner.Web exec
 
 ## Example default configuration
 
-```
+```json
 // appsettings.json
 {
   "WebHostServiceConfiguration": {
