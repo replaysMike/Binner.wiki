@@ -25,7 +25,7 @@ DigiKey, Mouser and Arrow all label their parts using a combination of 2D (DotMa
 ><img src="https://user-images.githubusercontent.com/2531058/224521138-64db79c6-a2f2-4e23-80b3-75a5b63d8839.png" height="64">
 
 # DigiKey
-DigiKey uses different types of barcodes for it's various paperwork and labeling. Packing lists use a standard code-128 barcode as well as 2D Dot Matrix barcodes which can be scanned on the Order Import page.
+DigiKey uses different types of barcodes for it's various paperwork and labeling. Packing lists use a standard code-128 barcode as well as 2D Dot Matrix barcodes which can be scanned on the Order Import page. When scanning older 1D barcode part labels (pre-2018) you will need to make sure you have setup api keys for DigiKey as their system must be queried to determine the part information. In fact, enabling the DigiKey api yields much better results as all part metadata will be loaded upon scan.
 
 **Many more recent DigiKey parts use a 2D DotMatrix or PDF-417 barcode so you must have a scanner that supports 2D barcodes.**
 
