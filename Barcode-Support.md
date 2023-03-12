@@ -12,7 +12,7 @@ DigiKey, Mouser and Arrow all label their parts using a combination of 2D (DotMa
 
 ## Supported Barcode Type Examples
 
->2d Dot Matrix Barcode
+>2d Dot Matrix Barcode (2d barcode scanner required)
 >
 ><img src="https://user-images.githubusercontent.com/2531058/224521029-307d1e95-efe5-4a90-9896-214b69fe6ef3.png" height="64">
 
@@ -20,9 +20,18 @@ DigiKey, Mouser and Arrow all label their parts using a combination of 2D (DotMa
 >
 ><img src="https://user-images.githubusercontent.com/2531058/224521057-78f6a6ed-c490-4358-955f-42589651bf86.png" height="64">
 
->2D PDF-417 Barcode
+>2D PDF-417 Barcode (2d barcode scanner required)
 >
 ><img src="https://user-images.githubusercontent.com/2531058/224521138-64db79c6-a2f2-4e23-80b3-75a5b63d8839.png" height="64">
+
+## Troubleshooting
+
+For 2d barcodes your barcode scanner needs to support 2d barcodes and also needs to be configured to send the GS/RS codes when outputting a scanned barcode. Many have this enabled by default, but depending on your brand/model you may need to scan a special configuration barcode to enable this - see your scanner's manual for details. If you are unsure if your barcode scanner supports this, visit the Barcode Scanner page in the Tools section and try scanning a part to see the raw data and if GS/RS codes are detected.
+
+> Barcode Scanner Diagnostic Tool (Tools => Barcode Scanner)
+>
+><img src="https://user-images.githubusercontent.com/2531058/224521935-7c6612ba-8dfe-49d1-9ed7-4fb2bbb52a08.png" height="256">
+
 
 # DigiKey
 DigiKey uses different types of barcodes for it's various paperwork and labeling. Packing lists use a standard code-128 barcode as well as 2D Dot Matrix barcodes which can be scanned on the Order Import page. When scanning older 1D barcode part labels (pre-2018) you will need to make sure you have setup api keys for DigiKey as their system must be queried to determine the part information. In fact, enabling the DigiKey api yields much better results as all part metadata will be loaded upon scan.
