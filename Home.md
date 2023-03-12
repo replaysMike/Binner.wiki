@@ -27,7 +27,9 @@ The Inventory page is where you will find most of this useful. As you add parts 
 
 ## Barcoding
 
-Binner supports some barcoding features. Labels can be printed with generated barcodes (128), and you can scan them to see quantities in Binner. You can also update inventory using barcoding features and I will create a Wiki entry specific to this. Almost any wireless/bluetooth USB barcode scanner will work.
+Binner supports barcode scanning for adding parts to your inventory, importing orders and searching for parts. For best support, you should have a barcode scanner that supports both 1D and 2D barcode types. It is possible to use a 1D barcode scanner only, however most recent DigiKey parts (purchased after 2018) come with 2D barcode labels. To get the best results you will also need to enable api's for the parts you are scanning - for example, DigiKey Api keys are required for scanning older 1D part labels as we need to query DigiKey's system to find out what type of part it is.
+
+For more detailed help with Barcode scanning see the ![wiki on this topic](https://github.com/replaysMike/Binner/wiki/Barcode-Support).
 
 ## Contributing
 
