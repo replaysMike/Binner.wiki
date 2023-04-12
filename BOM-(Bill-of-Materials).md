@@ -2,7 +2,7 @@ BOM, or Bill of Materials, allows you to manage all of the parts in your project
 
 ## Getting Started
 
-The first thing you need to do is create a Project. Click on the BOM icon on the home page. 
+The first thing you need to do is create a Project. Click on the `BOM` icon on the home page. 
 
 * Create your first project by clicking the `+ Add BOM Project` button.
 
@@ -52,7 +52,7 @@ Below we can see that we have added 2 parts to our BOM. In the black overview ar
 
 ![image](https://user-images.githubusercontent.com/2531058/231601358-a9164d3d-8c40-4083-bee9-fca08f6e23d7.png)
 
-Let's try producing a PCB. Click on the Produce PCB button.
+Let's try producing a PCB. Click on the `Produce PCB` button.
 
 You will be shown the Produce PCB dialog.
 
@@ -117,7 +117,7 @@ In the black overview area we are being told we have all parts in stock, and the
 
 ![image](https://user-images.githubusercontent.com/2531058/231606987-bde8254d-ccda-4c09-9f47-3d13d22dfe67.png)
 
-Let's try producing a PCB. Click on the Produce PCB button.
+Let's try producing a PCB. Click on the `Produce PCB` button.
 
 You will be shown the Produce PCB dialog.
 
