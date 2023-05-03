@@ -7,7 +7,7 @@ The part label template is stored in `appsettings.json` in the section named `Pr
 ![image](https://user-images.githubusercontent.com/2531058/235835588-992c03bb-8908-4387-bf90-e6a7206b0992.png)
 _Part Label Template on the settings page_
 
-There are 4 lines available to configure and 2 identifiers which are usually rotated vertically.
+There are 4 lines available to configure and 2 identifiers which are usually rotated vertically which are used to indicate the Bin Number location.
 
 ## 30346 Label Example
 ![Binner](https://github.com/replaysMike/Binner/wiki/binner-label.png)
