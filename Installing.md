@@ -26,6 +26,14 @@ Other commands are available to manage the service such as `uninstall`, `stop`, 
 
 Proceed to the web interface at `http://localhost:8090` to start using Binner!
 
+### Login
+
+The first time you login you will be prompted for a username and password. The default credentials are:
+
+Username: _admin_
+
+Password: _admin_
+
 ## Executable information
 
 The Binner.Web executable is of fairly large size because of .Net Core's single file publishing (`PublishSingleFile`). Essentially it bundles all of the dependent libraries into a single archive that will be extracted to .Net's temp folder for a smaller distribution. This only happens once, so the initial run will be a little slower than subsequent runs.
