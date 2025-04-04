@@ -1,60 +1,161 @@
-Binner can be hosted in a docker container.
-
-## Getting Started
+Binner can be hosted in a lightweight [Docker](https://docker.com/) linux container.
 
 ### Prerequisites
 
-Ensure you have [Docker](https://docker.com/) installed in order to run docker containers.
+Ensure you have [Docker](https://docker.com/) installed in order to run docker containers on your host operating system.
 
-### Installing Binner as a Container
+# Quick reference
 
-Simply pull the Docker image using `docker pull binnerofficial/binner` and run `docker compose up` to initialize the server in a new docker container.
+- **Maintained by**\
+[Binner Community](https://github.com/replaysMike/Binner)
 
-After the container is installed, visit [https://localhost:8090](https://localhost:8090) in your web browser.
+- **Where to get help**\
+  the [Binner Discord](https://discord.gg/74GEJY5g7G), the official [Wiki](https://github.com/replaysMike/Binner/wiki) or [GitHub Issue Tracker](https://github.com/replaysMike/Binner/issues)
 
-### Customizing the container
+# How to use this image
 
-The container exposes 4 volumes.
+Pull the latest Docker image using `docker pull binnerofficial/binner`.
 
-`Binner-Certificates` [Read-Only] - exposes the generated SSL certificates that should be trusted by the host machine.
+```console
+$ docker run --name Binner -d binnerofficial/binner:latest
+```
 
-`Binner-Config` - exposes Binner's `appsettings.json` configuration file that can be customized.
+## ...[via Docker Compose](https://github.com/docker/compose)
 
-`Binner-Database` - if using the Sqlite database type (default) the file for the database can be read here and used for performing backups.
+Example compose.yml:
+```
+# Default user is admin/admin. You can change this after installation in the UI.
+# access at https://localhost:8090
+services:
+  binner:
+    container_name: Binner
+    image: binnerofficial/binner:latest
+    restart: always
+    environment:
+      BINNER_PORT: 8090
+      BINNER_PROVIDER: Binner
+      BINNER_DB_FILENAME: ./binner.db
+    build:
+      dockerfile: ./Dockerfile
+    expose:
+      - 8090
+    ports:
+      - 8090:8090
+    volumes:
+      - binner-data:/data
+      - binner-certificates:/Certificates:ro
+      - binner-logs:/logs:ro
+volumes:
+  binner-data:
+    name: "Binner-Data"
+  binner-logs:
+    name: "Binner-Logs"
+  binner-certificates:
+    name: "Binner-Certificates"
+```
 
-`Binner-Logs` [Read-Only] - Binner's log files
+Alternatively, you can achieve the same configuration using the following CLI:
 
-### Environment Variables
+```
+docker volume create Binner-Data
+docker volume create Binner-Logs
+docker volume create Binner-Certificates
+docker run --name Binner --restart always -e BINNER_PORT=8090 -e BINNER_PROVIDER=Binner -e BINNER_DB_FILENAME=./binner.db --expose 8090 -p 8090:8090 -v binner-data:/data -v binner-certificates:/Certificates:ro -v binner-logs:/logs:ro binnerofficial/binner:latest
+```
 
-`BINNER_ENVIRONMENT` - Production or Development
+## Trusting the SSL Certificate
 
-`BINNER_IP` - IP Address to bind to
+This varies by host operating system. When bringing up the container an SSL certificate will be automatically generated. You can access this certificate on the `Binner/Certificates` volume as `binner-docker.pfx` or `binner-docker.crt` and use the password `password` when importing into your trusted certificates.
 
-`BINNER_PUBLICURL` - Public facing URL used for links and JWT
+### Trusting on a Windows host
 
-`BINNER_PORT` - Port number to host Binner on
+right click on the `binner-docker.pfx` and choose "Install PFX". Install to the Local Machine store, and use the password "password" when asked. Then choose "Place all certificates in the following store" + Browse... and select the Trusted Root Certification Authorities".
 
-`BINNER_SSLCERTIFICATE` - Filename of SSL certificate to use
+### Trusting on most Unix hosts
 
-`BINNER_SSLCERTIFICATEPASSWORD` - Password for SSL certificate
+copy the `binner-docker.crt` to `/usr/local/share/ca-certificates` and run `update-ca-certificates` in an elevated prompt.
 
-`BINNER_RESOURCESOURCE` - DNS name of CDN server for serving hosted resources
+For more details on configuring the Docker environment please see the [Binner Wiki](https://github.com/replaysMike/Binner/wiki/Docker).
 
-`BINNER_LANGUAGE` - Default language
+## Getting Started
 
-`BINNER_CURRENCY` - Default currency
+Visit [https://localhost:8090](https://localhost:8090) in your web browser to bring up the interface.
 
-`BINNER_LICENSEKEY` - License key for paid subscriptions
+When using for the first time you will be prompted for a username/password, which is `admin/admin`.
 
-`BINNER_DB_PROVIDER` - Database provider name
+![Binner](https://github.com/replaysMike/Binner/wiki/binner-v2.4.png)
 
-`BINNER_DB_FILENAME` - Filename of database, for Sqlite database provider
+## Environment Variables
 
-`BINNER_DB_HOST` - Hostname of database
+The following environment variables can be used by your compose file to configure the running instance of Binner.
 
-`BINNER_DB_PORT` - Port of database
+`BINNER_PORT`:
 
-`BINNER_DB_USERNAME` - Username of database
+This is the port number Binner will listen on. The default is `8090`.
 
-`BINNER_DB_PASSWORD` - Password of database
+`BINNER_PROVIDER`: 
 
+The default provider is Binner, which uses Sqlite internally as the database provider. 
+Supported values: `Binner`, `SqlServer`, `Postgresql`, `MySql`, `Sqlite``
+
+`BINNER_DB_FILENAME`: 
+
+When using the Binner/Sqlite database you can specify the name of the database file to use. Default is `./binner.db`
+
+`BINNER_DB_HOST`:
+
+When using an external database server you can specify the hostname or IP of the server.
+
+`BINNER_DB_PORT`:
+
+When using an external database server you can specify the connection port of the server.
+
+`BINNER_DB_USERNAME`:
+
+The username of the external/remote database server.
+
+`BINNER_DB_PASSWORD`:
+
+The password of the external/remote database server.
+
+`BINNER_DB_CONNECTIONSTRING`:
+
+As an alternative to individual settings you can specify the full connection string of the database to connect to.
+
+`BINNER_ENVIRONMENT`:
+
+The environment the web server is running in. Values: Development, Production.
+
+`BINNER_IP`:
+
+The IP the web server should bind to. Default: `*`
+
+`BINNER_PUBLICURL`:
+
+The public URL used to set JWT security authentication tokens and public links. Default: `https://localhost:8090`
+
+`BINNER_SSLCERTIFICATE`:
+
+The filename of the SSL certificate to load. Default on Docker: `./Certificates/binner-docker.pfx`
+
+`BINNER_SSLCERTIFICATEPASSWORD`:
+
+The password of the SSL certificate to load. Default: `password`
+
+`BINNER_RESOURCESOURCE`:
+
+The hostname of the CDN server to load public resources (datasheets, images) from. Default: `d6ng6g5o3ih7k.cloudfront.net`
+
+`BINNER_LANGUAGE`:
+
+The language used for API requests. Default: `en`. 
+Supported values: `en, br, cs, da, de, es, fi, fr, he, hu, it, ja, ko, nl, no, pl, pt, ro, sv, th, zhs, zht, bg, rm, el, hr, lt, lv, ru, sk, tr, uk`
+
+`BINNER_CURRENCY`:
+
+The currency used for API requests. Default: `USD`.
+Supported values: `USD, CAD, JPY, GBP, EUR, HKD, SGD, TWD, KRW, AUD, NZD, INR, DKK, NOK, SEK, ILS, CNY, PLN, CHF, CZK, HUF, RON, ZAR, MYR, THB, PHP` 
+
+`BINNER_LICENSEKEY`:
+
+The license key to enable subscription based features. See [https://binner.io](https://binner.io) for available subscription levels.
