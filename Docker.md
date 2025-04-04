@@ -97,75 +97,74 @@ When using for the first time you will be prompted for a username/password, whic
 
 The following environment variables can be used by your compose file to configure the running instance of Binner.
 
-Any environment variables set in your container will override supported values in the `appsettings.json` configuration file.
+**NOTE**: Any environment variables set in your container will override supported values in the `appsettings.json` configuration file.
 
 `BINNER_PORT`:
 
-This is the port number Binner will listen on. The default is `8090`.
+> This is the port number Binner will listen on. The default is `8090`.
 
 `BINNER_PROVIDER`: 
 
-The default provider is Binner, which uses Sqlite internally as the database provider. 
-Supported values: `Binner`, `SqlServer`, `Postgresql`, `MySql`, `Sqlite``
+> The default provider is Binner, which uses Sqlite internally as the database provider. 
+> Supported values: `Binner`, `SqlServer`, `Postgresql`, `MySql`, `Sqlite``
 
 `BINNER_DB_FILENAME`: 
-
-When using the Binner/Sqlite database you can specify the name of the database file to use. Default is `./binner.db`
+> When using the Binner/Sqlite database you can specify the name of the database file to use. Default is `./binner.db`
 
 `BINNER_DB_HOST`:
 
-When using an external database server you can specify the hostname or IP of the server.
+> When using an external database server you can specify the hostname or IP of the server.
 
 `BINNER_DB_PORT`:
 
-When using an external database server you can specify the connection port of the server.
+> When using an external database server you can specify the connection port of the server.
 
 `BINNER_DB_USERNAME`:
 
-The username of the external/remote database server.
+> The username of the external/remote database server.
 
 `BINNER_DB_PASSWORD`:
 
-The password of the external/remote database server.
+> The password of the external/remote database server.
 
 `BINNER_DB_CONNECTIONSTRING`:
 
-As an alternative to individual settings you can specify the full connection string of the database to connect to.
+> As an alternative to individual settings you can specify the full connection string of the database to connect to.
 
 `BINNER_ENVIRONMENT`:
 
-The environment the web server is running in. Values: Development, Production.
+> The environment the web server is running in. Values: Development, Production.
 
 `BINNER_IP`:
 
-The IP the web server should bind to. Default: `*`
+> The IP the web server should bind to. Default: `*`
 
 `BINNER_PUBLICURL`:
 
-The public URL used to set JWT security authentication tokens and public links. Default: `https://localhost:8090`
+> The public URL used to set JWT security authentication tokens and public links. Default: `https://localhost:8090`
 
 `BINNER_SSLCERTIFICATE`:
 
-The filename of the SSL certificate to load. Default on Docker: `./Certificates/binner-docker.pfx`
+> The filename of the SSL certificate to load. Default on Docker: `./Certificates/binner-docker.pfx`
 
 `BINNER_SSLCERTIFICATEPASSWORD`:
 
-The password of the SSL certificate to load. Default: `password`
+> The password of the SSL certificate to load. Default: `password`
 
 `BINNER_RESOURCESOURCE`:
 
-The hostname of the CDN server to load public resources (datasheets, images) from. Default: `d6ng6g5o3ih7k.cloudfront.net`
+> The hostname of the CDN server to load public resources (datasheets, images) from. Default: `d6ng6g5o3ih7k.cloudfront.net`
 
 `BINNER_LANGUAGE`:
 
-The language used for API requests. Default: `en`. 
-Supported values: `en, br, cs, da, de, es, fi, fr, he, hu, it, ja, ko, nl, no, pl, pt, ro, sv, th, zhs, zht, bg, rm, el, hr, lt, lv, ru, sk, tr, uk`
+> The language used for API requests. Default: `en`. 
+> Supported values: `en, br, cs, da, de, es, fi, fr, he, hu, it, ja, ko, nl, no, pl, pt, ro, sv, th, zhs, zht, bg, rm, el, hr, lt, lv, ru, sk, tr, uk`
 
 `BINNER_CURRENCY`:
 
-The currency used for API requests. Default: `USD`.
-Supported values: `USD, CAD, JPY, GBP, EUR, HKD, SGD, TWD, KRW, AUD, NZD, INR, DKK, NOK, SEK, ILS, CNY, PLN, CHF, CZK, HUF, RON, ZAR, MYR, THB, PHP` 
+> The currency used for API requests. Default: `USD`.
+> Supported values: `USD, CAD, JPY, GBP, EUR, HKD, SGD, TWD, KRW, AUD, NZD, INR, DKK, NOK, SEK, ILS, CNY, PLN, CHF, CZK, HUF, RON, ZAR, MYR, THB, PHP` 
 
 `BINNER_LICENSEKEY`:
 
-The license key to enable subscription based features. See [https://binner.io](https://binner.io) for available subscription levels.
+> The license key to enable subscription based features. See [https://binner.io](https://binner.io) for available subscription levels.
