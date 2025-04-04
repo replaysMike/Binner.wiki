@@ -14,11 +14,13 @@ Ensure you have [Docker](https://docker.com/) installed in order to run docker c
 
 # How to use this image
 
-Pull the latest Docker image using `docker pull binnerofficial/binner`.
+Pull the [latest docker image](https://hub.docker.com/repository/docker/binnerofficial/binner/tags):
 
 ```console
-$ docker run --name Binner -d binnerofficial/binner:latest
+$ docker pull binnerofficial/binner
 ```
+
+and configure it:
 
 ## ...[via Docker Compose](https://github.com/docker/compose)
 
@@ -54,9 +56,15 @@ volumes:
     name: "Binner-Certificates"
 ```
 
+and start the container using your compose file using:
+
+```console
+$ docker compose up
+```
+
 Alternatively, you can achieve the same configuration using the following CLI:
 
-```
+```console
 docker volume create Binner-Data
 docker volume create Binner-Logs
 docker volume create Binner-Certificates
@@ -88,6 +96,8 @@ When using for the first time you will be prompted for a username/password, whic
 ## Environment Variables
 
 The following environment variables can be used by your compose file to configure the running instance of Binner.
+
+Any environment variables set in your container will override supported values in the `appsettings.json` configuration file.
 
 `BINNER_PORT`:
 
