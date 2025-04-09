@@ -1,3 +1,5 @@
+# Using Docker
+
 Binner can be hosted in a lightweight [Docker](https://docker.com/) linux container.
 
 ### Prerequisites
@@ -90,11 +92,12 @@ $ docker run --name Binner --restart always -e BINNER_USEHTTPS=true -e BINNER_PO
 
 ## Keeping a local copy of config/data
 
-By default (above) Docker compose is specified to use named volumes, which will be managed by Docker. To keep a copy of Binner files on your host you can switch to using bind volumes (example below). 
+By default (above) Docker compose is specified to use [named volumes](https://docs.docker.com/engine/storage/volumes/#named-and-anonymous-volumes), which will be managed by Docker. To keep a copy of Binner files on your host you can switch to using [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) (example below). 
 
-Before applying this configuration, you will want to first copy files from the Docker container to your local host as if the directories are empty the files will be overwritten/removed on the Docker container. **Note** that the /logs mount is a symlink folder so you must use the -L option.
+Before applying this configuration, you will want to first copy files from the running Binner container to your local host operating system. If the directories on your host operating system are empty the files will be overwritten/removed on the Docker container (files sync _to the container_). **Note** that the /logs mount is a symlink folder so you must use the -L option.
 
 ```console
+$ cd C:\Binner
 $ docker cp Binner:/config .
 $ docker cp Binner:/data .
 $ docker cp Binner:/userfiles .
@@ -102,7 +105,7 @@ $ docker cp Binner:/certificates .
 $ docker cp -L Binner:/logs .
 ```
 
-Example compose.yml to mount config/data files on host:
+Example compose.yml using [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) to store config/data files on host operating system:
 ```
 # Default user is admin/admin. You can change this after installation in the UI.
 # access at https://localhost:8090
@@ -130,15 +133,17 @@ services:
 
 ## Trusting the SSL Certificate
 
-This varies by host operating system. When starting the container the service will check if an existing SSL certificate is specified. If a certificate is not specified or does not exist a new one will be generated for you. You can access the PFX certificate on the `/certificates`  folder as `localhost.pfx` or use the public key certificate `localhost.crt`. The PFX certificate requires a password of `password` (by default) which can be specified in the settings file.
+You may choose to provide your own SSL certificate or use an internally generated certificate. The internally generated certificate will be a self-signed certificate and should be added to your certificate repository on your host operating system. The location of the certificate can be specified by an environment variable `BINNER_SSLCERTIFICATE` or in the `/config/appsettings.json` settings file. The default value is `/certificates/localhost.pfx`.
+
+When starting the container the service will check if an existing SSL certificate is specified. If a certificate is not specified or does not exist a new one will be generated for you. You can access the PFX certificate on the `/certificates/localhost.pfx` or use the public key certificate `localhost.crt`. The PFX certificate requires a password of `password` (by default) which can be specified in the settings file.
 
 ### Trusting on a Windows host
 
-Right click on the `localhost.pfx` and choose "Install PFX". Install to the Local Machine store, and use the default password "password" (or the password you specified in settings) when asked. Then choose "Place all certificates in the following store" + Browse... and select the Trusted Root Certification Authorities".
+Right click on the `/certificates/localhost.pfx` and choose "Install PFX". Install to the Local Machine store, and use the default password "password" (or the password you specified in settings) when asked. Then choose "Place all certificates in the following store" + Browse... and select the Trusted Root Certification Authorities".
 
 ### Trusting on most Unix hosts
 
-Copy the public key certificate `localhost.crt` to `/usr/local/share/ca-certificates` and run `update-ca-certificates` in an elevated prompt. Note that this may differ depending on the host operating system you are using.
+Copy the public key certificate `/certificates/localhost.crt` to `/usr/local/share/ca-certificates` and run `update-ca-certificates` in an elevated prompt. Note that this may differ depending on the host operating system you are using.
 
 For more details on configuring the Docker environment please see the [Binner Docker Wiki](https://github.com/replaysMike/Binner/wiki/Docker).
 
@@ -233,4 +238,3 @@ The following environment variables can be used by your compose file to configur
 `BINNER_LICENSEKEY`:
 
 > The license key to enable subscription based features. See [https://binner.io](https://binner.io) for available subscription levels.
-
