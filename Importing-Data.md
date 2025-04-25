@@ -8,24 +8,42 @@ Binner currently supports importing of your data from CSV, Excel or SQL insert f
 
 You can import files used previously by an export operation, or create your own file to use as an import source.
 
+## Supported Tables
+
+Currently importing of external data is supported on the following tables: `Parts, PartTypes, Projects`.
+
 ## CSV File Format
 
-A header should be present in the CSV for best results.
+A header should be present in the CSV for best results. CSV files are one file per table, so the filename must match the intended table name.
 
+// parts.csv
 ```csv
-#PartId,Quantity,LowStockThreshold,Cost,PartNumber,DigiKeyPartNumber,MouserPartNumber,Description,PartTypeId,MountingTypeId,PackageType,ProductUrl,ImageUrl,LowestCostSupplier,LowestCostSupplierUrl,ProjectId,Keywords,DatasheetUrl,Location,BinNumber,BinNumber2,Manufacturer,ManufacturerPartNumber,UserId,DateCreatedUtc
-1,3,10,0,"LM358","","","",14,1,"","","","","",0,"","","Vancouver","1","2","","",0,2023-03-12 03:14:48
+#PartId,Quantity,LowStockThreshold,Cost,Currency,PartNumber,DigiKeyPartNumber,MouserPartNumber,ArrowPartNumber,TmePartNumber,Description,PartTypeId,MountingTypeId,PackageType,ProductUrl,ImageUrl,LowestCostSupplier,LowestCostSupplierUrl,ProjectId,Keywords,DatasheetUrl,Location,BinNumber,BinNumber2,Manufacturer,ManufacturerPartNumber,UserId,DateCreatedUtc
+1,3,10,0.37,"CAD","LM358","296-1395-5-ND","926-LM358AN/NOPB","","","IC OPAMP GP 2 CIRCUIT 8DIP",14,1,"8DIP","https://www.digikey.ca/en/products/detail/texas-instruments/LM358P/277042","https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040082%7EP%7E8.jpg","DigiKey","https://www.digikey.ca/en/products/detail/texas-instruments/LM358P/277042",0,"IC OPAMP","https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Flm358","Vancouver","1","2","Texas Instruments","LM358",1,2025-04-24 03:14:48
+```
+
+// projects.csv
+```csv
+#ProjectId,Name,Description,Location,Color,DateCreatedUtc
+1,"Amplifier","My amplifier","Vancouver",1,2025-04-24 03:14:48
+```
+
+// parttypes.csv
+```csv
+#PartTypeId,ParentPartTypeId,Name,DateCreatedUtc
+1,,"Carbon Resistors",2025-04-24 03:14:48
 ```
 
 ## Excel File Format
 
-An excel file should have separate worksheet for each data type you are importing. To get an example of the data format, which is similar to the CSV format, try exporting some sample data from Binner.
+An excel file should have separate worksheet for each data type you are importing. Each worksheet (tab) name should match the intended table name. To get an example of the data format, which is similar to the CSV format, try exporting some sample data from Binner.
 
 ## SQL File Format
 
-A sql file should contain insert statements for each data type you are importing. 
+A sql file should contain basic insert statements for each data type you are importing. 
 
 Parts:
 ```sql
-INSERT INTO Parts ("PartId", "Quantity", "LowStockThreshold", "Cost", "PartNumber", "DigiKeyPartNumber", "MouserPartNumber", "Description", "PartTypeId", "MountingTypeId", "PackageType", "ProductUrl", "ImageUrl", "LowestCostSupplier", "LowestCostSupplierUrl", "ProjectId", "Keywords", "DatasheetUrl", "Location", "BinNumber", "BinNumber2", "Manufacturer", "ManufacturerPartNumber", "UserId", "DateCreatedUtc") VALUES(1, 3, 10, 0, 'LM358', '', '', '', 14, 1, '', '', '', '', '', 0, '', '', 'Vancouver', '1', '2', '', '', 0, '2023-03-12 03:14:48');
+INSERT INTO Parts ("PartId", "Quantity", "LowStockThreshold", "Cost", "Currency", "PartNumber", "DigiKeyPartNumber", "MouserPartNumber", "ArrowPartNumber", "TmePartNumber", "Description", "PartTypeId", "MountingTypeId", "PackageType", "ProductUrl", "ImageUrl", "LowestCostSupplier", "LowestCostSupplierUrl", "ProjectId", "Keywords", "DatasheetUrl", "Location", "BinNumber", "BinNumber2", "Manufacturer", "ManufacturerPartNumber", "UserId", "DateCreatedUtc") 
+VALUES(1, 3, 10, 0.37, 'CAD', 'LM358', '296-1395-5-ND', '926-LM358AN/NOPB', '', '', 'IC OPAMP GP 2 CIRCUIT 8DIP', 14, 1, '8DIP', 'https://www.digikey.ca/en/products/detail/texas-instruments/LM358P/277042', 'https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040082%7EP%7E8.jpg', 'DigiKey', 'https://www.digikey.ca/en/products/detail/texas-instruments/LM358P/277042', 0, 'IC OPAMP', 'https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Flm358', 'Vancouver', '1', '2', 'Texas Instruments', 'LM358', 1, '2023-05-24 03:14:48');
 ```
