@@ -12,6 +12,10 @@ You can import files used previously by an export operation, or create your own 
 
 Currently importing of external data is supported on the following tables: `Parts, PartTypes, Projects`.
 
+## Note about primary keys (record id's)
+
+For each table the primary key will not be reflected in the final data. It does however get used to map the imported records to the new records, so ensure your record id's for each row are unique in the file you are importing.
+
 ## CSV File Format
 
 A header should be present in the CSV for best results. CSV files are one file per table, so the filename must match the intended table name.
