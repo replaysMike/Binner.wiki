@@ -1,12 +1,12 @@
 # Importing data
 
-Binner currently supports importing of your data from CSV, Excel or SQL insert file formats. Import/Export is located on the Home page.
+Binner currently supports importing of your data from CSV, Excel or SQL file formats. Import/Export tool is located on the Home page.
 
 > Import/Export page
 >
 ><img src="https://user-images.githubusercontent.com/2531058/224522123-f3287ba7-2fc4-42e4-9f06-617866b50f18.png" height="256">
 
-You can import files used previously by an export operation, or create your own file to use as an import source.
+You can import files used from an export tool operation, or create your own file to use as an import source.
 
 ## Supported Tables
 
@@ -18,7 +18,11 @@ For each table the primary key specified in your import file (PartId, ProjectId,
 
 ## CSV File Format
 
-A header should be present in the CSV for best results. CSV files are one file per table, so the filename must match the intended table name.
+A header should be present in the CSV for best results. CSV files are one file per table, so the filename must match the intended table name. 
+
+* [Download Parts example](https://github.com/replaysMike/Binner/wiki/Parts.csv)
+* [Download Projects example](https://github.com/replaysMike/Binner/wiki/Projects.csv)
+* [Download PartTypes example](https://github.com/replaysMike/Binner/wiki/PartTypes.csv)
 
 // parts.csv
 ```csv
@@ -40,11 +44,16 @@ A header should be present in the CSV for best results. CSV files are one file p
 
 ## Excel File Format
 
-An excel file should have separate worksheet for each data type you are importing. Each worksheet (tab) name should match the intended table name. To get an example of the data format, which is similar to the CSV format, try exporting some sample data from Binner.
+An excel file should have separate worksheet for each data type you are importing. Each worksheet (tab) name should match the intended table name. To get an example of the data format, which is similar to the CSV format, try exporting some sample data from Binner or [Download Excel example](https://github.com/replaysMike/Binner/wiki/BinnerImport.xlsx)
+
+
+![Excel example](https://github.com/replaysMike/Binner/wiki/excel-import-example.png)
 
 ## SQL File Format
 
-A sql file should contain basic insert statements for each data type you are importing. 
+An sql file should contain basic INSERT statements for each data type you are importing. No SQL functions are supported, you must only use basic INSERT syntax as shown below.
+
+[Download example](https://github.com/replaysMike/Binner/wiki/BinnerImport.sql)
 
 Parts:
 ```sql
