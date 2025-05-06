@@ -2,6 +2,16 @@
 
 If you own a handheld barcode scanner you can utilize it for importing orders, adding new parts, searching for inventory or scanning barcodes on your custom part bin labels.
 
+## Supported Barcode Scanners
+Any handheld scanner that supports 2d barcodes should be compatible with Binner. However, they can all have small encoding differences and reliability issues depending on the make/model and settings each scanner is configured to use. Tracking of tested hardware can be found in the file [Barcode KnowledgeBase](https://github.com/replaysMike/Binner/blob/master/Binner/KnowledgeBase/Barcodes/Example-Barcodes.md).
+
+### Tested Barcode Scanners
+
+- [x] Tera HW0009 (most recommended)
+- [x] Tera D5100
+- [x] Netum NT-1228BL
+- [x] Trohestar NS-8103 (1-D barcodes only)
+
 ## Individual Page Support
 
 > Pages that feature this symbol indicates there are barcode scanning features supported on that page.
@@ -25,6 +35,8 @@ DigiKey, Mouser and Arrow all label their parts using a combination of 2D (DotMa
 ><img src="https://user-images.githubusercontent.com/2531058/224521138-64db79c6-a2f2-4e23-80b3-75a5b63d8839.png" height="64">
 
 ## Troubleshooting
+
+Barcodes in a web-browser is notoriously difficult due to the way barcode scanners act as keyboards. They send control/shift keys and lots of stuff browsers don't necessarily like. We've made a best effort to support barcode scanners on Chrome and browsers based on Chromium.
 
 For 2d barcodes your barcode scanner needs to support 2d barcodes and also needs to be configured to send the GS/RS codes when outputting a scanned barcode. Many have this enabled by default, but depending on your brand/model you may need to scan a special configuration barcode to enable this - see your scanner's manual for details. If you are unsure if your barcode scanner supports this, visit the Barcode Scanner page in the Tools section and try scanning a part to see the raw data and if GS/RS codes are detected.
 
