@@ -10,6 +10,8 @@ If you set the password in the database to an empty string (not NULL, no whitesp
 Outputs:
 `Password for 'admin' was reset successfully. You may now login with a blank password.`
 
+_The user should then **immediately** set a new password._
+
 You can also reset it via your database in the `Users` table which will have the same effect.
 
 ## Disabling this option
