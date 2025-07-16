@@ -35,7 +35,7 @@ $ docker pull binnerofficial/binner
 or a specific version:
 
 ```console
-$ docker pull binnerofficial/binner:2.6.17
+$ docker pull binnerofficial/binner:v2.6.17
 ```
 
 and configure it:
