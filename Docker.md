@@ -32,6 +32,12 @@ Pull the [latest docker image](https://hub.docker.com/repository/docker/binnerof
 $ docker pull binnerofficial/binner
 ```
 
+or a specific version:
+
+```console
+$ docker pull binnerofficial/binner:2.6.17
+```
+
 and configure it:
 
 ## ...[via Docker Compose](https://github.com/docker/compose)
