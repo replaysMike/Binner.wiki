@@ -199,7 +199,7 @@ The following environment variables can be used by your compose file to configur
 
 > The password of the SSL certificate to load. Default: `password`
 
-`BINNER_PROVIDER`: 
+`BINNER_DB_PROVIDER`: 
 
 > The default provider is Binner, which uses Sqlite internally as the database provider. 
 > Supported values: `Binner`, `SqlServer`, `Postgresql`, `MySql`, `Sqlite``
