@@ -199,18 +199,6 @@ The following environment variables can be used by your compose file to configur
 
 > The password of the SSL certificate to load. Default: `password`
 
-`BINNER_LANGUAGE`:
-
-> Your preferred language for the application. Default: `en-US`
-
-`BINNER_CURRENCY`:
-
-> Your preferred currency for the application. Default: `USD`
-
-`BINNER_LICENSEKEY`:
-
-> Your private license key if you have a subscription.
-
 `BINNER_DB_PROVIDER`: 
 
 > The default provider is Binner, which uses Sqlite internally as the database provider. 
