@@ -199,6 +199,18 @@ The following environment variables can be used by your compose file to configur
 
 > The password of the SSL certificate to load. Default: `password`
 
+`BINNER_LANGUAGE`:
+
+> Your preferred language for the application. Default: `en-US`
+
+`BINNER_CURRENCY`:
+
+> Your preferred currency for the application. Default: `USD`
+
+`BINNER_LICENSEKEY`:
+
+> Your private license key if you have a subscription.
+
 `BINNER_DB_PROVIDER`: 
 
 > The default provider is Binner, which uses Sqlite internally as the database provider. 
@@ -222,6 +234,14 @@ The following environment variables can be used by your compose file to configur
 `BINNER_DB_PASSWORD`:
 
 > The password of the external/remote database server.
+
+`BINNER_DB_SSLMODE`:
+
+> The SslMode of the database connection, one of: Disable, Allow, Prefer, Require, VerifyCA, VerifyFull.
+
+`BINNER_DB_ADDITIONALPARAMETERS`:
+
+> Additional parameters can be defined in the connection string. Example: `Trusted_Connection=True;`
 
 `BINNER_DB_CONNECTIONSTRING`:
 
